@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# claude-calends: start Claude Code with the Calends MCP server, for this run only.
+# Nothing private lives here. One Vaultwarden item (rbw), "calends-mcp" by default, holds it:
+#   password = MCP token, URI = MCP endpoint, notes = extra CA certificate in PEM (optional).
+# Extra arguments go to claude, for example: claude-calends --continue
+set -euo pipefail
+
+item=${CALENDS_MCP_ITEM:-calends-mcp}
+raw=$(rbw get "$item" --raw) || {
+  echo "claude-calends: no Vaultwarden item '$item'." >&2
+  exit 1
+}
+url=$(jq -r '.data.uris[0].uri // empty' <<<"$raw")
+CALENDS_TOKEN=$(jq -r '.data.password // empty' <<<"$raw")
+ca=$(jq -r '.notes // empty' <<<"$raw")
+if [ -z "$url" ] || [ -z "$CALENDS_TOKEN" ]; then
+  echo "claude-calends: item '$item' needs a URI and a password." >&2
+  exit 1
+fi
+export CALENDS_TOKEN
+
+if [ -n "$ca" ]; then
+  # Node ignores the system keychain, so trust this CA for this run only.
+  cache=${XDG_CACHE_HOME:-$HOME/.cache}/claude-calends
+  mkdir -p "$cache"
+  printf '%s\n' "$ca" >"$cache/ca.pem"
+  export NODE_EXTRA_CA_CERTS=$cache/ca.pem
+fi
+
+# The token stays out of the arguments: claude expands ${CALENDS_TOKEN} from the environment.
+# shellcheck disable=SC2016
+cfg=$(jq -nc --arg u "$url" \
+  '{mcpServers: {calends: {type: "http", url: $u, headers: {Authorization: "Bearer ${CALENDS_TOKEN}"}}}}')
+exec claude --mcp-config "$cfg" "$@"

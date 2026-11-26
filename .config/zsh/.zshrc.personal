@@ -372,6 +372,8 @@ alias pia="pi --model gpt-6.2-astra --thinking medium"
 alias pis="pi --model gpt-6.2-sol --thinking medium"
 alias pil="pi --model gpt-6-luna --thinking max"
 
+alias agyd="agy --dangerously-skip-permissions"
+
 # nodejs
 alias npsu="npx skills update -g -y"
 

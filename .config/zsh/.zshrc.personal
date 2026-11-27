@@ -373,6 +373,10 @@ alias pis="pi --model gpt-6.2-sol --thinking medium"
 alias pil="pi --model gpt-6-luna --thinking max"
 
 alias agyd="agy --dangerously-skip-permissions"
+alias agycd="agyd --model gemini-4-carbon"
+alias agynd="agyd --model gemini-4-neon"
+alias agyhd="agyd --model gemini-4-hydrogen"
+alias agyad="agyd --model gemini-4-argon"
 
 # nodejs
 alias npsu="npx skills update -g -y"

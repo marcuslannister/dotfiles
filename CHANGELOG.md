@@ -4,7 +4,7 @@
 
 - Add `local/bin/claude-calends`: starts Claude Code with the Calends MCP server for one run (`--mcp-config`), so the server is not loaded in every session. The endpoint, token, and CA certificate come from the Vaultwarden item `calends-mcp` (`rbw`); the script holds nothing private. `nix-config` links it into `~/.local/bin`.
 
-- Add `agycd`, `agynd`, `agyhd`, and `agyad` in `.config/zsh/.zshrc.personal`: `agyd` with `--model gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-4-argon`. `agy models` lists only the IDs with an effort suffix, but `agy` accepts the bare IDs.
+- Add `agycd`, `agynd`, `agyhd`, and `agyad` in `.config/zsh/.zshrc.personal`: `agy --dangerously-skip-permissions` with `--model gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-4-argon`. `agy models` lists only the IDs with an effort suffix, but `agy` accepts the bare IDs.
 - Add an `agyd` alias in `.config/zsh/.zshrc.personal`: Antigravity CLI with `--dangerously-skip-permissions`, like `ccd` for Claude Code.
 - Add a `cchd` alias in `.config/zsh/.zshrc.personal`: `ccd` with the Haiku model and `xhigh` effort (`--model haiku --effort xhigh`), like `ccsd` for Sonnet.
 - Add a `zh` alias in `.config/zsh/.zshrc.personal` that does `cd ~/Projects/home`.

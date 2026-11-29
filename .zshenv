@@ -28,6 +28,8 @@ typeset -U path PATH
     )
 export PATH
 export HOMEBREW_NO_AUTO_UPDATE=1
+# agent-scripts update-plugins.sh: apply the Codex Nowledge lean patch on each refresh.
+export NOWLEDGE_LEAN_CODEX=1
 alias ls='gls'
 export EMACS=/opt/homebrew/bin/emacs
 export EMACSC=/opt/homebrew/bin/emacsclient

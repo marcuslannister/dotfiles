@@ -54,7 +54,7 @@ alias gcbd="git checkout -b dev"
 alias gchd="git checkout dev"
 alias gcom="git commit -m"
 alias gcnm="git commit -n -m"
-alias gdty="git difftool -y"
+alias gdt="git difftool -y"
 alias gdtyc="git difftool -y --cached"
 alias gdt1="git difftool --depth=1"
 alias gssu="git status -s -uno"
@@ -414,7 +414,7 @@ alias repo-check="$HOME/dotfiles/local/bin/repo-check"
 # "command not found" on every one of those shells.
 if (( $+commands[scmpuff] )); then
   # scmpuff's generated git() wrapper only expands [n] shortcuts for a fixed
-  # subcommand list, so `gdty 1` reaches git as a literal "1". Splice difftool
+  # subcommand list, so `gdt 1` reaches git as a literal "1". Splice difftool
   # and mergetool into the --relative arm (they take diff's pathspecs). Done with
   # zsh substitution rather than sed/sd so it needs no external binary; if
   # upstream restructures that case arm it no-ops and scmpuff still loads.

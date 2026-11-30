@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rename the `gdty` alias (`git difftool -y`) in `.config/zsh/.zshrc.personal` to `gdt`, to match `gdte`, the Eshell command that runs Ediff in the running Emacs.
 - Add `local/bin/claude-calends`: starts Claude Code with the Calends MCP server for one run (`--mcp-config`), so the server is not loaded in every session. The endpoint, token, and CA certificate come from the Vaultwarden item `calends-mcp` (`rbw`); the script holds nothing private. `nix-config` links it into `~/.local/bin`.
 
 - Add `agycd`, `agynd`, `agyhd`, and `agyad` in `.config/zsh/.zshrc.personal`: `agy --dangerously-skip-permissions` with `--model gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-4-argon`. `agy models` lists only the IDs with an effort suffix, but `agy` accepts the bare IDs.

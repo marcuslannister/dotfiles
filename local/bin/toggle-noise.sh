@@ -1,9 +1,59 @@
 #!/bin/bash
 # Start or stop pink noise (sox `play`).  Run it from a Tinycast custom command.
-if pgrep -f "play -n synth" > /dev/null; then
-    pkill -f "play -n synth"
-else
-    # The background start below hides "command not found" and exits 0.
-    command -v play > /dev/null || { echo "play not found: install sox" >&2; exit 127; }
-    nohup play -n synth pinknoise lowpass 1500 vol 0.25 > /dev/null 2>&1 &
+# Like macOS Background Sounds, the noise stops on screen lock, screen saver, and sleep,
+# and does not start again.
+state="$HOME/Library/Caches/toggle-noise"
+mkdir -p "$state" || exit 1
+
+# One call at a time, so two quick calls act like two calls in sequence.  The lock ends with
+# this process; the background commands below close fd 9, so they do not keep it.
+exec 9> "$state/lock"
+lockf -s -t 5 9 || { echo "toggle-noise: cannot lock $state/lock" >&2; exit 1; }
+
+# A PID can be reused, so a process is our player only if its start time also matches.
+started() { LC_ALL=C TZ=UTC ps -o lstart= -p "$1" 2> /dev/null; }
+is_player() { [ -n "$2" ] && [ "$(started "$1")" = "$2" ]; }
+
+if { read -r player && IFS= read -r born; } 2> /dev/null < "$state/player" && is_player "$player" "$born"; then
+    kill "$player"
+    rm -f "$state/player"
+    exit
+fi
+
+command -v play > /dev/null || { echo "play not found: install sox" >&2; exit 127; }
+nohup play -n synth pinknoise lowpass 1500 vol 0.25 > /dev/null 2>&1 9>&- &
+player=$!
+born="$(started "$player")"
+printf '%s\n%s\n' "$player" "$born" > "$state/player"
+
+# The watcher returns on a stop event, when `play` ends, or when it fails.  `play` is stopped
+# in each case, so the noise never plays unwatched.
+(
+    trap '' HUP
+    osascript -l JavaScript - "$player"
+    is_player "$player" "$born" && kill "$player"
+) > "$state/watcher.log" 2>&1 9>&- << 'EOF' &
+ObjC.import('AppKit')
+ObjC.bindFunction('kill', ['int', ['int', 'int']])
+function run(argv) {
+    let stop = false
+    ObjC.registerSubclass({ name: 'StopEvent', methods: { 'hit:': { types: ['void', ['id']], implementation: () => { stop = true } } } })
+    const observer = $.StopEvent.new
+    for (const name of ['com.apple.screenIsLocked', 'com.apple.screensaver.didstart'])
+        $.NSDistributedNotificationCenter.defaultCenter.addObserverSelectorNameObjectSuspensionBehavior(
+            observer, 'hit:', name, $(), $.NSNotificationSuspensionBehaviorDeliverImmediately)
+    $.NSWorkspace.sharedWorkspace.notificationCenter.addObserverSelectorNameObject(
+        observer, 'hit:', $.NSWorkspaceWillSleepNotification, $())
+    while (!stop && $.kill(Number(argv[0]), 0) === 0)
+        $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(1))
+}
+EOF
+
+# A bad audio device or a watcher error shows in about a second: report it to the caller.
+sleep 1
+if ! is_player "$player" "$born"; then
+    rm -f "$state/player"
+    echo "toggle-noise: the noise did not start" >&2
+    cat "$state/watcher.log" >&2
+    exit 1
 fi

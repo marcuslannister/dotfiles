@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `toggle-noise.sh` now stops the noise on screen lock, screen saver, and sleep, like the macOS Background Sounds setting, and does not start it again. It stops only the player that it started, runs quick calls one after the other, and reports a failed start.
 - Add `local/bin/journal-add.sh`: adds a note under a `* HH:MM` heading to today's Denote journal through `emacsclient` and `my/denote-journal-add` (emacs.d), for a Tinycast command. It has Raycast script-command headers, so Tinycast can import it. `nix-config` links it into `~/.local/bin`.
 - Add `local/bin/toggle-noise.sh`: starts or stops pink noise with `play` from sox, for a Tinycast custom command. `nix-config` installs sox and links the script into `~/.local/bin`.
 - Add the Auto Title plugin config, `.config/herdr-auto-title/config.env`, with `HERDR_AUTO_TITLE_AGENT_STATUS=true`, so each herdr tab title starts with its agent status (`◉` idle, `◐` working, `●` blocked, `✓` done). nix-config links it to `~/.config/herdr-auto-title/config.env`. herdr-bar `tab_status` stays off, because herdr-bar does not rename tabs while Auto Title is enabled.

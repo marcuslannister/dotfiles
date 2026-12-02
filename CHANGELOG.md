@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the Auto Title plugin config, `.config/herdr-auto-title/config.env`, with `HERDR_AUTO_TITLE_AGENT_STATUS=true`, so each herdr tab title starts with its agent status (`◉` idle, `◐` working, `●` blocked, `✓` done). nix-config links it to `~/.config/herdr-auto-title/config.env`. herdr-bar `tab_status` stays off, because herdr-bar does not rename tabs while Auto Title is enabled.
 - Rename the `gdtyc` alias (`git difftool -y --cached`) in `.config/zsh/.zshrc.personal` to `gdtc`, to match `gdtec`, the Eshell command that runs Ediff on the staged changes in the running Emacs.
 - Rename the `gdty` alias (`git difftool -y`) in `.config/zsh/.zshrc.personal` to `gdt`, to match `gdte`, the Eshell command that runs Ediff in the running Emacs.
 - Add `local/bin/claude-calends`: starts Claude Code with the Calends MCP server for one run (`--mcp-config`), so the server is not loaded in every session. The endpoint, token, and CA certificate come from the Vaultwarden item `calends-mcp` (`rbw`); the script holds nothing private. `nix-config` links it into `~/.local/bin`.

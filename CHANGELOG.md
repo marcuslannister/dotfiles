@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `local/bin/toggle-noise.sh`: starts or stops pink noise with `play` from sox, for a Tinycast custom command. `nix-config` installs sox and links the script into `~/.local/bin`.
 - Add the Auto Title plugin config, `.config/herdr-auto-title/config.env`, with `HERDR_AUTO_TITLE_AGENT_STATUS=true`, so each herdr tab title starts with its agent status (`◉` idle, `◐` working, `●` blocked, `✓` done). nix-config links it to `~/.config/herdr-auto-title/config.env`. herdr-bar `tab_status` stays off, because herdr-bar does not rename tabs while Auto Title is enabled.
 - Rename the `gdtyc` alias (`git difftool -y --cached`) in `.config/zsh/.zshrc.personal` to `gdtc`, to match `gdtec`, the Eshell command that runs Ediff on the staged changes in the running Emacs.
 - Rename the `gdty` alias (`git difftool -y`) in `.config/zsh/.zshrc.personal` to `gdt`, to match `gdte`, the Eshell command that runs Ediff in the running Emacs.

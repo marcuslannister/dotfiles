@@ -10,8 +10,9 @@ aliases="$(
     source "$REPO_ROOT/.zshenv"
     zstyle ":zim:completion" dumpfile "$TEST_DIR/.zcompdump"
     source "$REPO_ROOT/.zshrc"
+    # Terminal hooks print title codes with no newline, which hid the first alias line.
     for f in $precmd_functions; do
-      $f
+      $f >/dev/null
     done
     eval "alias l; alias ls; l >/dev/null"
   ' 2>/dev/null

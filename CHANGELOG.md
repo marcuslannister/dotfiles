@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `check.sh`: lints the shell scripts, rejects the `-f` option of `pgrep` and `pkill`, and runs `tests/`. Install it once in each clone as `.git/hooks/pre-commit` (see its header).
+- Fix `tests/zsh-eza-aliases.sh`, which failed when a terminal hook printed title codes in front of the first alias.
+- `toggle-noise.sh` writes the time and name of each stop event to `~/Library/Caches/toggle-noise/watcher.log`; errors go to `watcher.err`.
+- Correct the apply steps and the `repo-check` alias location in `AGENTS.md`.
 - `toggle-noise.sh` now stops the noise on screen lock, screen saver, and sleep, like the macOS Background Sounds setting, and does not start it again. It stops only the player that it started, runs quick calls one after the other, and reports a failed start.
 - Add `local/bin/journal-add.sh`: adds a note under a `* HH:MM` heading to today's Denote journal through `emacsclient` and `my/denote-journal-add` (emacs.d), for a Tinycast command. It has Raycast script-command headers, so Tinycast can import it. `nix-config` links it into `~/.local/bin`.
 - Add `local/bin/toggle-noise.sh`: starts or stops pink noise with `play` from sox, for a Tinycast custom command. `nix-config` installs sox and links the script into `~/.local/bin`.

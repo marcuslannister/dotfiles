@@ -95,9 +95,14 @@ for event in "$lock_event" "$saver_event"; do
   before="$(starts)"
   player_runs || fail "expected the player to run before $event"
   wait_for post_and_check "$event" || fail "expected $event to stop the player"
+  grep -q "stopped by $event" "$test_dir/Library/Caches/toggle-noise/watcher.log" ||
+    fail "expected watcher.log to name $event"
   sleep 1.5
   [[ "$(starts)" == "$before" ]] || fail "the noise started again after $event"
 done
+# A stop by the toggle writes nothing, so the log holds the two events above and no more.
+lines="$(wc -l < "$test_dir/Library/Caches/toggle-noise/watcher.log" | tr -d ' ')"
+[[ "$lines" == 2 ]] || fail "expected 2 lines in watcher.log, got $lines"
 
 stub osascript 'sleep 0.3; echo "watcher broke" >&2; exit 1'
 before="$(starts)"

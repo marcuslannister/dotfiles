@@ -27,25 +27,27 @@ born="$(started "$player")"
 printf '%s\n%s\n' "$player" "$born" > "$state/player"
 
 # The watcher returns on a stop event, when `play` ends, or when it fails.  `play` is stopped
-# in each case, so the noise never plays unwatched.
+# in each case, so the noise never plays unwatched.  watcher.log gets one line for each event
+# that stops the noise; watcher.err holds the errors of the last start.
 (
     trap '' HUP
-    osascript -l JavaScript - "$player"
+    osascript -l JavaScript - "$player" >> "$state/watcher.log"
     is_player "$player" "$born" && kill "$player"
-) > "$state/watcher.log" 2>&1 9>&- << 'EOF' &
+) > "$state/watcher.err" 2>&1 9>&- << 'EOF' &
 ObjC.import('AppKit')
 ObjC.bindFunction('kill', ['int', ['int', 'int']])
 function run(argv) {
-    let stop = false
-    ObjC.registerSubclass({ name: 'StopEvent', methods: { 'hit:': { types: ['void', ['id']], implementation: () => { stop = true } } } })
+    let event = null
+    ObjC.registerSubclass({ name: 'StopEvent', methods: { 'hit:': { types: ['void', ['id']], implementation: (note) => { event = note.name.js } } } })
     const observer = $.StopEvent.new
     for (const name of ['com.apple.screenIsLocked', 'com.apple.screensaver.didstart'])
         $.NSDistributedNotificationCenter.defaultCenter.addObserverSelectorNameObjectSuspensionBehavior(
             observer, 'hit:', name, $(), $.NSNotificationSuspensionBehaviorDeliverImmediately)
     $.NSWorkspace.sharedWorkspace.notificationCenter.addObserverSelectorNameObject(
         observer, 'hit:', $.NSWorkspaceWillSleepNotification, $())
-    while (!stop && $.kill(Number(argv[0]), 0) === 0)
+    while (!event && $.kill(Number(argv[0]), 0) === 0)
         $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(1))
+    if (event) return `${new Date().toISOString()} stopped by ${event}`
 }
 EOF
 
@@ -54,6 +56,6 @@ sleep 1
 if ! is_player "$player" "$born"; then
     rm -f "$state/player"
     echo "toggle-noise: the noise did not start" >&2
-    cat "$state/watcher.log" >&2
+    cat "$state/watcher.err" >&2
     exit 1
 fi

@@ -2,6 +2,7 @@
 # Start or stop pink noise (sox `play`).  Run it from a Tinycast custom command.
 # Like macOS Background Sounds, the noise stops on screen lock, screen saver, and sleep,
 # and does not start again.
+# After a USB drop, sox stays bound to the removed device and plays nothing: press the toggle twice.
 state="$HOME/Library/Caches/toggle-noise"
 mkdir -p "$state" || exit 1
 
@@ -13,9 +14,15 @@ lockf -s -t 5 9 || { echo "toggle-noise: cannot lock $state/lock" >&2; exit 1; }
 # A PID can be reused, so a process is our player only if its start time also matches.
 started() { LC_ALL=C TZ=UTC ps -o lstart= -p "$1" 2> /dev/null; }
 is_player() { [ -n "$2" ] && [ "$(started "$1")" = "$2" ]; }
+# A stalled `play` (for example after its device is removed) ignores SIGTERM: after 2 s, use SIGKILL.
+stop() {
+    kill "$1" 2> /dev/null
+    for _ in {1..10}; do is_player "$1" "$2" || return 0; sleep 0.2; done
+    is_player "$1" "$2" && kill -9 "$1" 2> /dev/null
+}
 
 if { read -r player && IFS= read -r born; } 2> /dev/null < "$state/player" && is_player "$player" "$born"; then
-    kill "$player"
+    stop "$player" "$born"
     rm -f "$state/player"
     exit
 fi
@@ -32,7 +39,7 @@ printf '%s\n%s\n' "$player" "$born" > "$state/player"
 (
     trap '' HUP
     osascript -l JavaScript - "$player" >> "$state/watcher.log"
-    is_player "$player" "$born" && kill "$player"
+    is_player "$player" "$born" && stop "$player" "$born"
 ) > "$state/watcher.err" 2>&1 9>&- << 'EOF' &
 ObjC.import('AppKit')
 ObjC.bindFunction('kill', ['int', ['int', 'int']])

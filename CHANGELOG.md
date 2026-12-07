@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `toggle-noise.sh` ends a player that ignores `SIGTERM` (it waits 2 s, then uses `kill -9`), in the toggle and in the watcher, so a player stalled by a lost USB sound device cannot outlive a stop. Real runs confirm the screen lock and screen saver events. The sleep event is not tested, because the Mac used for the tests has `SleepDisabled 1`.
 - Add `check.sh`: lints the shell scripts, rejects the `-f` option of `pgrep` and `pkill`, and runs `tests/`. Install it once in each clone as `.git/hooks/pre-commit` (see its header).
 - Fix `tests/zsh-eza-aliases.sh`, which failed when a terminal hook printed title codes in front of the first alias.
 - `toggle-noise.sh` writes the time and name of each stop event to `~/Library/Caches/toggle-noise/watcher.log`; errors go to `watcher.err`.

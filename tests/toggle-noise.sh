@@ -16,6 +16,8 @@ cleanup() {
   for pid in $bystander $(cat "$test_dir/pids" 2>/dev/null); do
     kill "$pid" 2>/dev/null || true
   done
+  # A stub that ignores SIGTERM needs SIGKILL. Only the last player can still run, so no old PID is hit.
+  [[ ! -s "$test_dir/pids" ]] || kill -9 "$(tail -n 1 "$test_dir/pids")" 2>/dev/null || true
   rm -r -- "$test_dir"
 }
 trap cleanup EXIT
@@ -103,6 +105,20 @@ done
 # A stop by the toggle writes nothing, so the log holds the two events above and no more.
 lines="$(wc -l < "$test_dir/Library/Caches/toggle-noise/watcher.log" | tr -d ' ')"
 [[ "$lines" == 2 ]] || fail "expected 2 lines in watcher.log, got $lines"
+
+# A stalled `play` ignores SIGTERM, and the stop must still end it.
+stub play 'trap "" TERM; echo $$ >> "$TEST_DIR/pids"; exec /bin/sleep 60'
+toggle || fail "expected a start of a player that ignores SIGTERM"
+player_runs || fail "expected the player that ignores SIGTERM to run"
+toggle || fail "expected a stop of a player that ignores SIGTERM"
+wait_for player_ended || fail "the stop must end a player that ignores SIGTERM"
+# The event path must end a stalled player too, and it adds one line to watcher.log.
+toggle || fail "expected a start of a player that ignores SIGTERM before an event"
+player_runs || fail "expected the player that ignores SIGTERM to run before an event"
+wait_for post_and_check "$lock_event" || fail "an event must end a player that ignores SIGTERM"
+lines="$(wc -l < "$test_dir/Library/Caches/toggle-noise/watcher.log" | tr -d ' ')"
+[[ "$lines" == 3 ]] || fail "expected 3 lines in watcher.log, got $lines"
+stub play 'echo $$ >> "$TEST_DIR/pids"; exec /bin/sleep 60'
 
 stub osascript 'sleep 0.3; echo "watcher broke" >&2; exit 1'
 before="$(starts)"

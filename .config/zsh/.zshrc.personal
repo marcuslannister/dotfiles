@@ -373,6 +373,7 @@ alias pis="pi --model gpt-6.2-sol --thinking medium"
 alias pil="pi --model gpt-6-luna --thinking max"
 
 alias agyd="agy --dangerously-skip-permissions"
+alias agyc="agy --continue"
 alias agycd="agy --dangerously-skip-permissions --model gemini-4-carbon"
 alias agynd="agy --dangerously-skip-permissions --model gemini-4-neon"
 alias agyhd="agy --dangerously-skip-permissions --model gemini-4-hydrogen"

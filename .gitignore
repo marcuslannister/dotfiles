@@ -1,0 +1,3 @@
+# The Herdr app writes these into a mod folder, and mods/prefix is a link into this checkout.
+/.config/herdr-app/mods/*/*.d.ts
+/.config/herdr-app/mods/*/jsconfig.json

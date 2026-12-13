@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Trust the `b451c/quickmd/quickmd` cask in `.homebrew/trust.json`.
+- Add the Herdr app config, `.config/herdr-app/`: `keys.json`, `settings.json`, a Catppuccin Latte theme, and the `prefix` mod, which gives the app the `ctrl+e` prefix key of the Herdr TUI. nix-config links them into `~/.config/herdr-app` on macOS. `tests/herdr-app-prefix.sh` tests the key table, and a new `.gitignore` drops the files that the app writes into the mod folder.
 - Add an `agyc` alias in `.config/zsh/.zshrc.personal`: `agy --continue`, which continues the most recent conversation.
 - `toggle-noise.sh` ends a player that ignores `SIGTERM` (it waits 2 s, then uses `kill -9`), in the toggle and in the watcher, so a player stalled by a lost USB sound device cannot outlive a stop. Real runs confirm the screen lock and screen saver events. The sleep event is not tested, because the Mac used for the tests has `SleepDisabled 1`.
 - Add `check.sh`: lints the shell scripts, rejects the `-f` option of `pgrep` and `pkill`, and runs `tests/`. Install it once in each clone as `.git/hooks/pre-commit` (see its header).

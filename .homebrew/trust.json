@@ -25,6 +25,7 @@
   ],
   "trustedcasks": [
     "abue-ammar/tinycast/tinycast",
+    "b451c/quickmd/quickmd",
     "barrybarrywu/tap/tutti",
     "chen08209/tap/flclash",
     "crmne/tap/spotifast",

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Trust the `frostming/tap/cappy` cask in `.homebrew/trust.json`.
 - Trust the `d12frosted/emacs-plus/emacs-plus-app` cask in `.homebrew/trust.json`.
 - Trust the `b451c/quickmd/quickmd` cask in `.homebrew/trust.json`.
 - Add the Herdr app config, `.config/herdr-app/`: `keys.json`, `settings.json`, a Catppuccin Latte theme, and the `prefix` mod, which gives the app the `ctrl+e` prefix key of the Herdr TUI. nix-config links them into `~/.config/herdr-app` on macOS. `tests/herdr-app-prefix.sh` tests the key table, and a new `.gitignore` drops the files that the app writes into the mod folder.

@@ -16,5 +16,6 @@
   },
   "font": "MonoLisa Nerd Font",
   "theme": "catppuccin-latte",
-  "font_size": 16
+  "font_size": 16,
+  "appearance": "light"
 }

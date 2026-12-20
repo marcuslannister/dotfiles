@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `docs/agents/domain.md` names `GLOSSARY.md`, not `CONTEXT.md`, as the glossary file.
 - Trust the `frostming/tap/cappy` cask in `.homebrew/trust.json`.
 - Trust the `d12frosted/emacs-plus/emacs-plus-app` cask in `.homebrew/trust.json`.
 - Trust the `b451c/quickmd/quickmd` cask in `.homebrew/trust.json`.

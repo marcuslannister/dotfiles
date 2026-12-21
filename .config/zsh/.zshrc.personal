@@ -340,6 +340,8 @@ alias ccdc="cc --dangerously-skip-permissions --continue"
 alias ccsd="ccd --model sonnet --effort xhigh"
 alias cchd="ccd --model haiku --effort xhigh"
 alias ccdoh="ccd --model claude-opus-5-5 --effort high"
+# The skill is a project skill of ~/Projects/home, so start there; the subshell keeps the current folder.
+alias ccrc='(cd ~/Projects/home && ccsd "/refresh-coordinator")'
 
 alias occ="onecli run --agent default -- claude"
 alias occd="occ --dangerously-skip-permissions"

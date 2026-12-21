@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `docs/agents/domain.md` names `GLOSSARY.md`, not `CONTEXT.md`, as the glossary file.
+- Add a `ccrc` alias in `.config/zsh/.zshrc.personal`: it runs `ccsd "/refresh-coordinator"` in `~/Projects/home`, where the skill is. A subshell keeps the current folder of the terminal.
 - Trust the `frostming/tap/cappy` cask in `.homebrew/trust.json`.
 - Trust the `d12frosted/emacs-plus/emacs-plus-app` cask in `.homebrew/trust.json`.
 - Trust the `b451c/quickmd/quickmd` cask in `.homebrew/trust.json`.

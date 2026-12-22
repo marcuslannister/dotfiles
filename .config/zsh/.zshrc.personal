@@ -20,10 +20,12 @@ export DOTFILES=$HOME/dotfiles
 # for genernal setting
 alias soz='source ~/.zshrc'
 alias vz='vim $DOTFILES/.zshrc'
+alias ez='em $DOTFILES/.zshrc'
 alias vzi='vim $DOTFILES/.zimrc'
 alias vze='vim $DOTFILES/.zshenv'
 alias vzl='vim $DOTFILES/.zlogin'
 alias vzp='vim ~/.config/zsh/.zshrc.personal'
+alias ezp='em ~/.config/zsh/.zshrc.personal'
 alias vzw='vim $DOTFILES/.config/zsh/.zshrc.work'
 alias vzf='vim $DOTFILES/.config/zsh/.zshrc.fzf'
 alias vtp='vim $DOTFILES/.config/tmux/tmux.conf.personal'
@@ -288,6 +290,7 @@ alias vgh="vi ~/.config/ghostty/config"
 
 # ssh config
 alias vsc="vi ~/.ssh/config"
+alias esc="em ~/.ssh/config"
 
 # nix config
 # No sudo: building only writes to the store through the daemon, which is

@@ -337,11 +337,13 @@ alias cc="claude"
 alias ccc="cc --continue"
 alias ccd="cc --dangerously-skip-permissions"
 alias ccdc="cc --dangerously-skip-permissions --continue"
-alias ccsd="ccd --model sonnet --effort xhigh"
-alias cchd="ccd --model haiku --effort xhigh"
+alias ccdsh="ccd --model sonnet --effort xhigh"
+alias ccdhh="ccd --model haiku --effort xhigh"
 alias ccdoh="ccd --model claude-opus-5-5 --effort high"
+alias ccdo="ccd --model claude-opus-5-5 --effort medium"
+
 # The skill is a project skill of ~/Projects/home, so start there; the subshell keeps the current folder.
-alias ccrc='(cd ~/Projects/home && ccsd "/refresh-coordinator")'
+alias ccrc='(cd ~/Projects/home && ccdsh "/refresh-coordinator")'
 
 alias occ="onecli run --agent default -- claude"
 alias occd="occ --dangerously-skip-permissions"
@@ -375,12 +377,12 @@ alias pia="pi --model gpt-6.2-astra --thinking medium"
 alias pis="pi --model gpt-6.2-sol --thinking medium"
 alias pil="pi --model gpt-6-luna --thinking max"
 
-alias agyd="agy --dangerously-skip-permissions"
-alias agyc="agy --continue"
-alias agycd="agy --dangerously-skip-permissions --model gemini-4-carbon"
-alias agynd="agy --dangerously-skip-permissions --model gemini-4-neon"
-alias agyhd="agy --dangerously-skip-permissions --model gemini-4-hydrogen"
-alias agyad="agy --dangerously-skip-permissions --model gemini-4-argon"
+alias agd="agy --dangerously-skip-permissions"
+alias agc="agy --continue"
+alias agdc="agy --dangerously-skip-permissions --model gemini-4-carbon"
+alias agdn="agy --dangerously-skip-permissions --model gemini-4-neon"
+alias agdh="agy --dangerously-skip-permissions --model gemini-4-helium"
+alias agda="agy --dangerously-skip-permissions --model gemini-4-argon"
 
 # nodejs
 alias npsu="npx skills update -g -y"

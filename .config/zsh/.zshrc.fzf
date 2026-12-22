@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 #"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 # Use fd instead of fzf
 # https://www.josean.com/posts/7-amazing-cli-tools

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remove the Grok installer block from `.zshenv`, because Grok is removed from all the Macs.
 - Add a `mode: sh` line to `.zshrc.personal` and `.zshrc.fzf`, so Emacs highlights them.
 - `ccdoh` and `ccdo` use the `opus` model alias, not a pinned version. `coad` and `pia` use gpt-6.3-astra.
 - Add the edit aliases `ez`, `ezp`, and `esc`: they open the same files as `vz`, `vzp`, and `vsc`, with `em` (`emacs -nw`).

@@ -342,8 +342,8 @@ alias ccd="cc --dangerously-skip-permissions"
 alias ccdc="cc --dangerously-skip-permissions --continue"
 alias ccdsh="ccd --model sonnet --effort xhigh"
 alias ccdhh="ccd --model haiku --effort xhigh"
-alias ccdoh="ccd --model claude-opus-5-5 --effort high"
-alias ccdo="ccd --model claude-opus-5-5 --effort medium"
+alias ccdoh="ccd --model opus --effort high"
+alias ccdo="ccd --model opus --effort medium"
 
 # The skill is a project skill of ~/Projects/home, so start there; the subshell keeps the current folder.
 alias ccrc='(cd ~/Projects/home && ccd "/refresh-coordinator")'
@@ -361,7 +361,7 @@ alias coc="co resume --last"
 alias cod="co --dangerously-bypass-approvals-and-sandbox"
 alias codc="co resume --last --dangerously-bypass-approvals-and-sandbox"
 alias cold='codex -m gpt-6-luna -c model_reasoning_effort="max" --dangerously-bypass-approvals-and-sandbox'
-alias coad="codex -m gpt-6.2-astra --dangerously-bypass-approvals-and-sandbox"
+alias coad="codex -m gpt-6.3-astra --dangerously-bypass-approvals-and-sandbox"
 
 alias oco="onecli run --agent default -- codex -m gpt-6.2-sol"
 alias ood="oco --dangerously-bypass-approvals-and-sandbox"
@@ -376,7 +376,7 @@ alias ctodc="ct --tap-client codex -m gpt-6.2-sol resume --last --dangerously-by
 
 alias pic="pi -c"
 alias pig="pi --model xai/grok-4.7 --thinking high"
-alias pia="pi --model gpt-6.2-astra --thinking medium"
+alias pia="pi --model gpt-6.3-astra --thinking medium"
 alias pis="pi --model gpt-6.2-sol --thinking medium"
 alias pil="pi --model gpt-6-luna --thinking max"
 

@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- `ccdoh` and `ccdo` use the `opus` model alias, not a pinned version. `coad` and `pia` use gpt-6.3-astra.
 - Add the edit aliases `ez`, `ezp`, and `esc`: they open the same files as `vz`, `vzp`, and `vsc`, with `em` (`emacs -nw`).
-- Rename the Claude Code aliases `ccsd` and `cchd` to `ccdsh` and `ccdhh`, and add `ccdo` (`ccd` with Opus 5.5 and `medium` effort). `ccrc` uses plain `ccd`, so it runs with the default model.
+- Rename the Claude Code aliases `ccsd` and `cchd` to `ccdsh` and `ccdhh`, and add `ccdo` (`ccd` with Opus and `medium` effort). `ccrc` uses plain `ccd`, so it runs with the default model.
 - Rename the Antigravity aliases to `agd`, `agc`, `agdc`, `agdn`, `agdh`, and `agda`. `agdh` uses `gemini-4-helium`, not `gemini-4-hydrogen`.
 - `docs/agents/domain.md` names `GLOSSARY.md`, not `CONTEXT.md`, as the glossary file.
 - Add a `ccrc` alias in `.config/zsh/.zshrc.personal`: it runs `ccsd "/refresh-coordinator"` in `~/Projects/home`, where the skill is. A subshell keeps the current folder of the terminal.

@@ -343,7 +343,7 @@ alias ccdoh="ccd --model claude-opus-5-5 --effort high"
 alias ccdo="ccd --model claude-opus-5-5 --effort medium"
 
 # The skill is a project skill of ~/Projects/home, so start there; the subshell keeps the current folder.
-alias ccrc='(cd ~/Projects/home && ccdsh "/refresh-coordinator")'
+alias ccrc='(cd ~/Projects/home && ccd "/refresh-coordinator")'
 
 alias occ="onecli run --agent default -- claude"
 alias occd="occ --dangerously-skip-permissions"

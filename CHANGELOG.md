@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update `agdc`, `agdn`, and `agdh` in `.config/zsh/.zshrc.personal` to `gemini-4-carbon-high`, `gemini-4-neon-high`, and `gemini-helium-high`, and remove `agda` (`gemini-4-argon` is not in `agy models`).
 - Remove the Grok installer block from `.zshenv`, because Grok is removed from all the Macs.
 - Add a `mode: sh` line to `.zshrc.personal` and `.zshrc.fzf`, so Emacs highlights them.
 - `ccdoh` and `ccdo` use the `opus` model alias, not a pinned version. `coad` and `pia` use gpt-6.3-astra.

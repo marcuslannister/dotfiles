@@ -383,10 +383,9 @@ alias pil="pi --model gpt-6-luna --thinking max"
 
 alias agd="agy --dangerously-skip-permissions"
 alias agc="agy --continue"
-alias agdc="agy --dangerously-skip-permissions --model gemini-4-carbon"
-alias agdn="agy --dangerously-skip-permissions --model gemini-4-neon"
-alias agdh="agy --dangerously-skip-permissions --model gemini-4-helium"
-alias agda="agy --dangerously-skip-permissions --model gemini-4-argon"
+alias agdc="agy --dangerously-skip-permissions --model gemini-4-carbon-high"
+alias agdn="agy --dangerously-skip-permissions --model gemini-4-neon-high"
+alias agdh="agy --dangerously-skip-permissions --model gemini-helium-high"
 
 # nodejs
 alias npsu="npx skills update -g -y"
